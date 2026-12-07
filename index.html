@@ -211,7 +211,7 @@ h2{font-size:12px;margin:22px 0 10px}
       var r=await sb.rpc("is_admin");S.loggedIn=r.data===true;
     }catch(e){}
   }
-  async function load(){
+  async function load(if(b.error)toast("차단 목록을 불러오지 못했어요: "+b.error.message);){
     if(!sb){S.loading=false;return}
     try{
       var r=await Promise.all([
