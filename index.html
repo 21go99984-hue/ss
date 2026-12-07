@@ -211,7 +211,7 @@ h2{font-size:12px;margin:22px 0 10px}
       var r=await sb.rpc("is_admin");S.loggedIn=r.data===true;
     }catch(e){}
   }
-  async function load(if(b.error)toast("차단 목록을 불러오지 못했어요: "+b.error.message);){
+  async function load(){
     if(!sb){S.loading=false;return}
     try{
       var r=await Promise.all([
@@ -229,6 +229,7 @@ h2{font-size:12px;margin:22px 0 10px}
       if(r[0].error||r[1].error||r[2].error)toast("일부 내용을 불러오지 못했어요");
       if(S.loggedIn){
         var b=await sb.from("blocked_ips").select("ip_hash,sample,created_at").order("created_at",{ascending:false});
+        if(b.error)toast("차단 목록을 불러오지 못했어요: "+b.error.message);
         if(b.data)S.blocked=b.data;
       }
     }catch(e){toast("불러오지 못했어요. 새로고침해 주세요")}
