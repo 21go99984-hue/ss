@@ -99,6 +99,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:
 .chip svg{width:13px;height:13px}
 .cm-bar{padding:12px 16px;border-top:1px solid var(--line);font-weight:600}
 .cm2{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line)}
+.cm-end{border-top:1px solid var(--line);height:0}
 .cm2 .av{width:28px;height:28px;font-size:10px}
 .cm2 .col{flex:1;min-width:0}
 .cm2 .t{margin:0 0 3px}
@@ -285,8 +286,7 @@ h2{font-size:12px;margin:22px 0 10px}
     var cms=S.comments.slice().sort(function(a,b){return S.sortOld?a.at-b.at:b.at-a.at}).map(function(c){return '<article class="cm2"><div class="av">'+ini+'</div><div class="col"><p class="t">· '+ago(c.at)+'</p><p class="cmb">'+esc(c.body)+'</p></div></article>'}).join("")||'<p class="empty">'+(S.loading?'불러오는 중…':'아직 댓글이 없어요.')+'</p>';
     return '<div class="pv'+cls+'"><div class="pv-top"><button class="back" data-p="back" aria-label="뒤로">'+I.back+'</button></div>'+
       '<div class="pv-post"><div class="av">'+ini+'</div><div class="col"><p class="t">· 고정 '+I.pin+'</p><span class="pt">'+esc(S.pin.text)+'</span></div></div>'+
-      '<div class="cm-bar"><span>댓글 '+n+'</span><button data-p="sort" aria-label="정렬">'+(S.sortOld?"오래된순":"최신순")+I.chevd+'</button></div>'+cms+'</div>';
-  }
+      '<div class="cm-bar"><span>댓글 '+n+'</span><button data-p="sort" aria-label="정렬">'+(S.sortOld?"오래된순":"최신순")+I.chevd+'</button></div>'+cms+(n?'<div class="cm-end"></div>':'')+'</div>';
 
   function pinAdmin(){
     var c=S.comments.slice().sort(function(a,b){return b.at-a.at}).map(function(c){return '<div class="row2" style="margin:0;padding:8px 0;gap:10px;align-items:flex-start;border-top:1px solid var(--line)"><span style="min-width:0;white-space:pre-line">'+esc(c.body)+'</span><button class="lk d" data-p="cdel" data-cid="'+c.id+'">삭제</button></div>'}).join("");
