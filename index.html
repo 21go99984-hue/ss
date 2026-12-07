@@ -245,7 +245,7 @@ h2{font-size:12px;margin:22px 0 10px}
   async function run(p,ok){
     var r=await p;
     if(r.error){toast("처리하지 못했어요");return false}
-    if(ok)toast(ok);
+    if(오케이)toast(오케이);
     await load();render();return true;
   }
 
@@ -287,6 +287,7 @@ h2{font-size:12px;margin:22px 0 10px}
     return '<div class="pv'+cls+'"><div class="pv-top"><button class="back" data-p="back" aria-label="뒤로">'+I.back+'</button></div>'+
       '<div class="pv-post"><div class="av">'+ini+'</div><div class="col"><p class="t">· 고정 '+I.pin+'</p><span class="pt">'+esc(S.pin.text)+'</span></div></div>'+
       '<div class="cm-bar"><span>댓글 '+n+'</span><button data-p="sort" aria-label="정렬">'+(S.sortOld?"오래된순":"최신순")+I.chevd+'</button></div>'+cms+(n?'<div class="cm-end"></div>':'')+'</div>';
+  }
 
   function pinAdmin(){
     var c=S.comments.slice().sort(function(a,b){return b.at-a.at}).map(function(c){return '<div class="row2" style="margin:0;padding:8px 0;gap:10px;align-items:flex-start;border-top:1px solid var(--line)"><span style="min-width:0;white-space:pre-line">'+esc(c.body)+'</span><button class="lk d" data-p="cdel" data-cid="'+c.id+'">삭제</button></div>'}).join("");
